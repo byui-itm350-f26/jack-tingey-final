@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gatherboard | Community events</title>
+  <link rel="stylesheet" href="site.css">
+</head>
+<body>
+
+  <main id="events" class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Gatherboard home">
+        <span class="brand-mark">G</span>
+        <span>gather<span>board</span></span>
+      </a>
+      <div class="topbar-note"><span class="status-dot"></span> Your community, in one place</div>
+    </header>
+
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">COMMUNITY NOTICEBOARD</p>
+        <h1>Make plans.<br><em>Share the moment.</em></h1>
+        <p class="hero-text">Post what is happening around you and help your community find its next reason to get together.</p>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <span class="scribble scribble-one">✦</span>
+        <span class="scribble scribble-two">↗</span>
+        <div class="hero-shape"><span>hello,<br>neighbor</span></div>
+      </div>
+    </section>
+
+    <section class="workspace">
+      <aside class="composer-card">
+        <div class="card-kicker"><span class="kicker-number">01</span> CREATE A POST</div>
+        <h2>Put it on<br>the board.</h2>
+        <p class="muted">A quick note is all it takes to invite people in.</p>
+        <form v-on:submit.prevent="addEvent">
+          <label for="event-title">What’s happening?</label>
+          <input id="event-title" class="field" placeholder="Give your event a name" v-model="event.title" required>
+
+          <label for="event-detail">A few details</label>
+          <textarea id="event-detail" class="field field-area" placeholder="Tell everyone what they need to know" v-model="event.detail"></textarea>
+
+          <label for="event-date">When is it?</label>
+          <input id="event-date" type="date" class="field" v-model="event.date">
+
+          <button class="primary-button" type="submit">Post to the board <span>→</span></button>
+        </form>
+      </aside>
+
+      <section class="board-area" aria-labelledby="board-title">
+        <div class="board-heading">
+          <div>
+            <p class="card-kicker"><span class="kicker-number">02</span> THE LATEST</p>
+            <h2 id="board-title">Around the neighborhood</h2>
+          </div>
+          <div class="event-count"><strong>{{ events.length }}</strong><span>posts<br>on board</span></div>
+        </div>
+
+        <div class="event-grid">
+          <article class="event-card" v-for="(index, event) in events" track-by="id">
+            <div class="event-card-top">
+              <span class="event-icon">✦</span>
+              <button class="delete-button" type="button" title="Delete event" v-on:click="deleteEvent(event.id)">×</button>
+            </div>
+            <h3>{{ event.title }}</h3>
+            <p class="event-detail" v-if="event.detail">{{ event.detail }}</p>
+            <div class="event-date" v-if="event.date"><span>◷</span>{{ event.date }}</div>
+          </article>
+          <div class="empty-state" v-if="!events.length">
+            <div class="empty-icon">＋</div>
+            <h3>The board is waiting</h3>
+            <p>Be the first person to post an event.</p>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <footer><span>GATHERBOARD</span> — built for good neighbors</footer>
+  </main>
+
+</body>
+<script src="node_modules/vue/dist/vue.min.js"></script>
+<script src="node_modules/vue-resource/dist/vue-resource.min.js"></script>
+<script src="app.js"></script>
+</html>
