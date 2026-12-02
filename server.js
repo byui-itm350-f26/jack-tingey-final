@@ -34,5 +34,9 @@ app.get('/api/events', api.events);
 app.post('/api/events', api.event);
 app.delete('/api/events/:eventId', api.event);
 
-app.listen(8080);
-console.log('Magic happens on port 8080...');
+// Export the app so it can be exercised by integration tests without starting
+// a second server. Start listening only when this file is run directly.
+if (require.main === module) {
+  app.listen(8080);
+  console.log('Magic happens on port 8080...');
+}
