@@ -21,7 +21,7 @@ on:
       aws_region:
         description: "AWS Region"
         required: true
-        default: "us-west-2"
+        default: "us-east-1"
         type: string
 
 jobs:
