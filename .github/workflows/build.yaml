@@ -8,13 +8,17 @@ on:
       - opened
       - synchronize
       - reopened
+
   push:
     branches:
       - main
+
   workflow_dispatch:
 
+jobs:
   test:
     runs-on: ubuntu-latest
+
     steps:
       - name: Check out the repository
         uses: actions/checkout@v6
@@ -39,8 +43,10 @@ on:
     if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
     needs: test
     runs-on: ubuntu-latest
+
     env:
       REPO_NAME: ${{ secrets.DOCKER_USERNAME }}/bb-final
+
     steps:
       - name: Check out the repository
         uses: actions/checkout@v6
