@@ -1,33 +1,11 @@
 name: Terraform Release
 
 on:
+  push:
+    branches:
+      - main
+
   workflow_dispatch:
-    inputs:
-      aws_access_key_id:
-        description: "Temporary AWS Access Key ID"
-        required: true
-        type: string
-
-      aws_secret_access_key:
-        description: "Temporary AWS Secret Access Key"
-        required: true
-        type: string
-
-      aws_session_token:
-        description: "Temporary AWS Session Token"
-        required: true
-        type: string
-
-      aws_region:
-        description: "AWS Region"
-        required: true
-        default: "us-east-1"
-        type: string
-
-      ec2_key_name:
-        description: "Name of the existing EC2 key pair"
-        required: true
-        type: string
 
 jobs:
   deploy:
@@ -38,12 +16,12 @@ jobs:
         working-directory: iac
 
     env:
-      AWS_ACCESS_KEY_ID: ${{ inputs.aws_access_key_id }}
-      AWS_SECRET_ACCESS_KEY: ${{ inputs.aws_secret_access_key }}
-      AWS_SESSION_TOKEN: ${{ inputs.aws_session_token }}
-      AWS_DEFAULT_REGION: ${{ inputs.aws_region }}
-      AWS_REGION: ${{ inputs.aws_region }}
-      TF_VAR_aws_region: ${{ inputs.aws_region }}
+      AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
+      AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+      AWS_SESSION_TOKEN: ${{ secrets.AWS_SESSION_TOKEN }}
+      AWS_DEFAULT_REGION: us-east-1
+      AWS_REGION: us-east-1
+      TF_VAR_aws_region: us-east-1
 
     steps:
       - name: Check out code
@@ -62,7 +40,7 @@ jobs:
         run: terraform validate
 
       - name: Terraform plan
-        run: terraform plan -input=false -var="ec2_key_name=${{ inputs.ec2_key_name }}" -out=tfplan
+        run: terraform plan -input=false -var="ec2_key_name=${{ secrets.EC2_KEY_NAME }}" -out=tfplan
 
       - name: Terraform apply
         run: terraform apply -input=false -auto-approve tfplan
