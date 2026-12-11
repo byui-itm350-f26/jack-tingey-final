@@ -7,5 +7,5 @@ variable "aws_region" {
 variable "project_prefix" {
   description = "Prefix used for created AWS resources"
   type        = string
-  default = "jack-tingey-final-1211"
+  default     = "jack-tingey-final-1211"
 }
